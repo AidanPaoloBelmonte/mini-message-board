@@ -1,8 +1,14 @@
 <html>
   <head>
-    <title>Homepage</title>
+    <title><%= title %></title>
   </head>
   <body>
-    <%= message %>
+    <% for (let l = 0; l < messages.length; l++) { %>
+        <div class="message-post">
+            <p><%= messages[l].text %></p>
+            <span><%= messages[l].user %></span>
+            <span><%= messages[l].added %></span>
+        </div>
+    <% } %>
   </body>
 </html>
