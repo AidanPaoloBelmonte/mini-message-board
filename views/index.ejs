@@ -1,14 +1,20 @@
 <html>
   <head>
+    <link rel="stylesheet" href="/styles.css">
     <title><%= title %></title>
   </head>
   <body>
-    <a href="new">Post New Message...</a>
+    <header>
+        <h1>Mini-Message Board</h1>
+        <a href="new">New Message</a>
+    </header>
     <% for (let l = 0; l < messages.length; l++) { %>
         <div class="message-post">
-            <p><%= messages[l].text %></p>
-            <span><%= messages[l].user %></span>
-            <span><%= messages[l].added %></span>
+            <span class="user"><%= messages[l].user %></span>
+            <span class="content">
+                <p><%= messages[l].text %></p>
+                <span class="date"><%= messages[l].added %></span>
+            </span>
         </div>
     <% } %>
   </body>
