@@ -24,6 +24,18 @@ const messages = [
   },
 ];
 
+app.use(express.urlencoded({ extended: true }));
+
+app.post("/new", (req, res) => {
+  messages.push({
+    text: req.body.text,
+    user: req.body.author,
+    added: new Date(),
+  });
+
+  res.redirect("/");
+});
+
 app.use("/new", newPostRouter);
 app.get("/", (req, res) => {
   res.render("index", { title: "Mini Messageboard", messages: messages });
