@@ -1,6 +1,8 @@
 const express = require("express");
 const path = require("node:path");
 
+const newPostRouter = require("./routes/newPostRouter");
+
 const app = express();
 
 app.set("views", path.join(__dirname, "views"));
@@ -22,8 +24,14 @@ const messages = [
   },
 ];
 
+app.use("/new", newPostRouter);
 app.get("/", (req, res) => {
   res.render("index", { title: "Mini Messageboard", messages: messages });
+});
+
+app.use((err, req, res, next) => {
+  console.error(err);
+  res.status(500).send(err);
 });
 
 const PORT = 3000;
